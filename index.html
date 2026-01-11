@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TalentFlow - Plateforme de Recrutement Innovante</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <i class="fas fa-bolt"></i>
+                <span>Talent<span class="logo-highlight">Flow</span></span>
+            </div>
+            
+            <div class="menu-toggle" id="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+            
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link active"><i class="fas fa-home"></i> Accueil</a></li>
+                <li><a href="#jobs" class="nav-link"><i class="fas fa-briefcase"></i> Offres</a></li>
+                <li><a href="#companies" class="nav-link"><i class="fas fa-building"></i> Entreprises</a></li>
+                <li><a href="./Components/candidates.html" class="nav-link"><i class="fas fa-users"></i> Candidats</a></li>
+                <li><a href="./Components/about.html" class="nav-link"><i class="fas fa-info-circle"></i> À propos</a></li>
+                <li>
+                    <a href="./Components/login.html" class="btn btn-login">
+                        <i class="fas fa-sign-in-alt"></i> Se connecter
+                    </a>
+                </li>
+                <li>
+                    <a href="./Components/register.html" class="btn btn-primary btn-register">
+                        <i class="fas fa-user-plus"></i> S'inscrire
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="particles-container" id="particles"></div>
+        <div class="container hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="title-line">Trouvez le job</span>
+                    <span class="title-line title-highlight">de vos rêves</span>
+                    <span class="title-line">en quelques clics</span>
+                </h1>
+                
+                <p class="hero-subtitle">
+                    TalentFlow connecte les meilleurs talents avec les entreprises innovantes. 
+                    Découvrez des opportunités uniques et faites avancer votre carrière.
+                </p>
+                
+                <div class="search-container">
+                    <div class="search-box">
+                        <i class="fas fa-search search-icon"></i>
+                        <input type="text" class="search-input" placeholder="Titre du poste, mots-clés...">
+                        <input type="text" class="search-input" placeholder="Ville, région...">
+                        <button class="btn btn-primary btn-search">
+                            <i class="fas fa-search"></i> Rechercher
+                        </button>
+                    </div>
+                    <div class="search-tags">
+                        <span class="tag">Développeur Fullstack</span>
+                        <span class="tag">Marketing Digital</span>
+                        <span class="tag">Data Scientist</span>
+                        <span class="tag">Chef de Projet</span>
+                        <span class="tag">Designer UX/UI</span>
+                    </div>
+                </div>
+                
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="25000">0</div>
+                        <div class="stat-label">Offres d'emploi</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="1200">0</div>
+                        <div class="stat-label">Entreprises</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="95000">0</div>
+                        <div class="stat-label">Candidats actifs</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="85">0</div>
+                        <div class="stat-label">% de réussite</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hero-image">
+                <div class="floating-card card-1">
+                    <div class="card-header">
+                        <div class="company-logo">
+                            <i class="fab fa-google"></i>
+                        </div>
+                        <div class="card-info">
+                            <h4>Google</h4>
+                            <p>Senior UX Designer</p>
+                        </div>
+                        <span class="card-badge">Nouveau</span>
+                    </div>
+                </div>
+                
+                <div class="floating-card card-2">
+                    <div class="card-header">
+                        <div class="company-logo">
+                            <i class="fab fa-microsoft"></i>
+                        </div>
+                        <div class="card-info">
+                            <h4>Microsoft</h4>
+                            <p>Data Scientist</p>
+                        </div>
+                        <span class="card-badge urgent">Urgent</span>
+                    </div>
+                </div>
+                
+                <div class="floating-card card-3">
+                    <div class="card-header">
+                        <div class="company-logo">
+                            <i class="fab fa-apple"></i>
+                        </div>
+                        <div class="card-info">
+                            <h4>Apple</h4>
+                            <p>iOS Developer</p>
+                        </div>
+                        <span class="card-badge">Remote</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="scroll-indicator">
+            <div class="mouse">
+                <div class="wheel"></div>
+            </div>
+            <span>Défiler</span>
+        </div>
+    </section>
+
+    <!-- Offres d'emploi -->
+    <section class="jobs-section" id="jobs">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Offres <span class="highlight">populaires</span></h2>
+                <p class="section-subtitle">Découvrez les opportunités les plus recherchées</p>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">Tous</button>
+                    <button class="filter-btn" data-filter="tech">Tech</button>
+                    <button class="filter-btn" data-filter="marketing">Marketing</button>
+                    <button class="filter-btn" data-filter="finance">Finance</button>
+                    <button class="filter-btn" data-filter="design">Design</button>
+                </div>
+            </div>
+            
+            <div class="jobs-grid" id="jobs-container">
+                <!-- Les offres seront générées dynamiquement par JavaScript -->
+            </div>
+            
+            <div class="text-center">
+                <button class="btn btn-secondary btn-view-all">
+                    <i class="fas fa-eye"></i> Voir toutes les offres
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Entreprises -->
+    <section class="companies-section" id="companies">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Entreprises <span class="highlight">recrutent</span></h2>
+                <p class="section-subtitle">Rejoignez les meilleures équipes</p>
+            </div>
+            
+            <div class="companies-slider">
+                <div class="slider-track" id="companies-track">
+                    <!-- Les entreprises seront générées dynamiquement par JavaScript -->
+                </div>
+            </div>
+            
+            <div class="slider-controls">
+                <button class="slider-btn prev-btn">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="slider-btn next-btn">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container cta-container">
+            <div class="cta-content">
+                <h2 class="cta-title">Prêt à propulser votre carrière ?</h2>
+                <p class="cta-text">
+                    Inscrivez-vous gratuitement et accédez à des opportunités exclusives 
+                    et des conseils de carrière personnalisés.
+                </p>
+                <div class="cta-buttons">
+                    <button class="btn btn-primary btn-lg">
+                        <a href="./Components/register.html"><i class="fas fa-rocket"></i> Démarrer maintenant</a>
+                    </button>
+                    <button class="btn btn-outline btn-lg">
+                        <i class="fas fa-play-circle"></i> Voir la démo
+                    </button>
+                </div>
+            </div>
+            <div class="cta-image">
+                <div class="animated-element">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="logo">
+                        <i class="fas fa-bolt"></i>
+                        <span>Talent<span class="logo-highlight">Flow</span></span>
+                    </div>
+                    <p class="footer-text">
+                        La plateforme de recrutement la plus innovante pour connecter 
+                        talents et opportunités.
+                    </p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4 class="footer-title">Pour les candidats</h4>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Trouver un emploi</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Conseils carrière</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> CV Builder</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Formations</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4 class="footer-title">Pour les entreprises</h4>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Publier une offre</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Trouver des talents</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Solutions RH</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Tarifs</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4 class="footer-title">Contact</h4>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-map-marker-alt"></i> 15 Rue du Innovation, Paris</li>
+                        <li><i class="fas fa-phone"></i> +33 1 23 45 67 89</li>
+                        <li><i class="fas fa-envelope"></i> contact@talentflow.fr</li>
+                    </ul>
+                    <div class="newsletter">
+                        <input type="email" placeholder="Votre email">
+                        <button class="btn btn-primary">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 TalentFlow. Tous droits réservés.</p>
+                <div class="footer-links-bottom">
+                    <a href="#">Confidentialité</a>
+                    <a href="#">Conditions</a>
+                    <a href="#">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to top -->
+    <button class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>

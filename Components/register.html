@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscription - TalentFlow</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./register/register.css">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+</head>
+<body>
+    <a href="../index.html" class="back-home btn btn-outline">
+        <i class="fas fa-arrow-left"></i> Retour
+    </a>
+
+    <div class="register-container">
+        <div class="register-particles" id="registerParticles"></div>
+        
+        <div class="register-card">
+            <div class="register-header">
+                <div class="register-logo">
+                    <i class="fas fa-bolt"></i>
+                    <span>Talent<span style="color: var(--primary);">Flow</span></span>
+                </div>
+                <h1 class="register-title">Inscription</h1>
+                <p class="register-subtitle">Rejoignez notre communauté de talents</p>
+            </div>
+
+            <form class="register-form" id="registerForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Prénom <span>*</span></label>
+                        <div class="input-group">
+                            <i class="fas fa-user input-icon"></i>
+                            <input type="text" class="form-input" placeholder="Votre prénom" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Nom <span>*</span></label>
+                        <div class="input-group">
+                            <i class="fas fa-user input-icon"></i>
+                            <input type="text" class="form-input" placeholder="Votre nom" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Email <span>*</span></label>
+                    <div class="input-group">
+                        <i class="fas fa-envelope input-icon"></i>
+                        <input type="email" class="form-input" placeholder="votre@email.com" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Mot de passe <span>*</span></label>
+                    <div class="input-group">
+                        <i class="fas fa-lock input-icon"></i>
+                        <input type="password" class="form-input" id="regPassword" placeholder="Créez un mot de passe" required>
+                        <button type="button" class="password-toggle" id="toggleRegPassword">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <div class="password-strength">
+                        <div class="strength-bar" id="strengthBar"></div>
+                    </div>
+                    <div class="password-requirements" id="passwordRequirements">
+                        <div class="requirement" id="reqLength">
+                            <i class="fas fa-circle"></i> Au moins 8 caractères
+                        </div>
+                        <div class="requirement" id="reqUppercase">
+                            <i class="fas fa-circle"></i> Une majuscule
+                        </div>
+                        <div class="requirement" id="reqLowercase">
+                            <i class="fas fa-circle"></i> Une minuscule
+                        </div>
+                        <div class="requirement" id="reqNumber">
+                            <i class="fas fa-circle"></i> Un chiffre
+                        </div>
+                        <div class="requirement" id="reqSpecial">
+                            <i class="fas fa-circle"></i> Un caractère spécial
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Confirmer le mot de passe <span>*</span></label>
+                    <div class="input-group">
+                        <i class="fas fa-lock input-icon"></i>
+                        <input type="password" class="form-input" id="confirmPassword" placeholder="Confirmez votre mot de passe" required>
+                        <button type="button" class="password-toggle" id="toggleConfirmPassword">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <div id="passwordMatch" style="margin-top: 8px; font-size: 12px;"></div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Type de compte <span>*</span></label>
+                    <div class="user-type">
+                        <div class="type-card" data-type="candidate">
+                            <div class="type-icon">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <h4>Candidat</h4>
+                            <p>Recherche un emploi</p>
+                        </div>
+                        <div class="type-card" data-type="recruiter">
+                            <div class="type-icon">
+                                <i class="fas fa-briefcase"></i>
+                            </div>
+                            <h4>Recruteur</h4>
+                            <p>Recherche des talents</p>
+                        </div>
+                    </div>
+                    <input type="hidden" id="userType" name="userType" required>
+                </div>
+
+                <div class="terms">
+                    <input type="checkbox" id="terms" required>
+                    <label for="terms">
+                        J'accepte les <a href="#">conditions d'utilisation</a> et la 
+                        <a href="#">politique de confidentialité</a>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn btn-primary register-btn">
+                    <i class="fas fa-user-plus"></i> Créer mon compte
+                </button>
+
+                <div class="register-footer">
+                    Vous avez déjà un compte ?
+                    <a href="login.html" class="register-link">Se connecter</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="./register/register.js"></script>
+</body>
+</html>

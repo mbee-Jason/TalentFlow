@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Candidats - TalentFlow</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./candidates/candidates.css">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+</head>
+<body>
+    <!-- Navigation (identique à la page d'accueil) -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <i class="fas fa-bolt"></i>
+                <span>Talent<span class="logo-highlight">Flow</span></span>
+            </div>
+            
+            <div class="menu-toggle" id="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+            
+            <ul class="nav-menu">
+                <li><a href="../index.html" class="nav-link"><i class="fas fa-home"></i> Accueil</a></li>
+                <li><a href="index.html#jobs" class="nav-link"><i class="fas fa-briefcase"></i> Offres</a></li>
+                <li><a href="index.html#companies" class="nav-link"><i class="fas fa-building"></i> Entreprises</a></li>
+                <li><a href="candidates.html" class="nav-link active"><i class="fas fa-users"></i> Candidats</a></li>
+                <li><a href="about.html" class="nav-link"><i class="fas fa-info-circle"></i> À propos</a></li>
+                <li>
+                    <a href="login.html" class="btn btn-login">
+                        <i class="fas fa-sign-in-alt"></i> Se connecter
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="candidates-container">
+        <div class="container">
+            <div class="candidates-header">
+                <h1 class="candidates-title">Trouvez les meilleurs talents</h1>
+                <p class="candidates-subtitle">
+                    Découvrez notre réseau de professionnels qualifiés prêts à rejoindre votre équipe.
+                </p>
+            </div>
+
+            <div class="stats-bar">
+                <div class="stat-card">
+                    <i class="fas fa-user-graduate"></i>
+                    <h3 class="counter" data-target="95000">0</h3>
+                    <p>Candidats actifs</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-briefcase"></i>
+                    <h3 class="counter" data-target="85">0</h3>
+                    <p>Taux d'emploi</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-star"></i>
+                    <h3 class="counter" data-target="48">0</h3>
+                    <p>Note moyenne</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-clock"></i>
+                    <h3 class="counter" data-target="24">0</h3>
+                    <p>Heures de réponse</p>
+                </div>
+            </div>
+
+            <div class="candidates-search">
+                <div class="search-wrapper">
+                    <div class="filters-row">
+                        <div class="filter-group">
+                            <select class="filter-select" id="filterJob">
+                                <option value="">Poste recherché</option>
+                                <option value="developer">Développeur</option>
+                                <option value="designer">Designer</option>
+                                <option value="manager">Manager</option>
+                                <option value="marketing">Marketing</option>
+                            </select>
+                            <i class="fas fa-briefcase filter-icon"></i>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <select class="filter-select" id="filterLocation">
+                                <option value="">Localisation</option>
+                                <option value="paris">Paris</option>
+                                <option value="lyon">Lyon</option>
+                                <option value="marseille">Marseille</option>
+                                <option value="remote">Remote</option>
+                            </select>
+                            <i class="fas fa-map-marker-alt filter-icon"></i>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <select class="filter-select" id="filterExperience">
+                                <option value="">Expérience</option>
+                                <option value="junior">Junior (0-2 ans)</option>
+                                <option value="mid">Intermédiaire (2-5 ans)</option>
+                                <option value="senior">Senior (5+ ans)</option>
+                            </select>
+                            <i class="fas fa-chart-line filter-icon"></i>
+                        </div>
+                    </div>
+                    
+                    <button class="toggle-advanced" id="toggleAdvanced">
+                        <i class="fas fa-sliders-h"></i>
+                        <span>Filtres avancés</span>
+                    </button>
+                    
+                    <div class="advanced-filters" id="advancedFilters">
+                        <div class="advanced-header">
+                            <h4>Filtres avancés</h4>
+                            <button class="btn btn-secondary btn-sm" id="resetFilters">
+                                Réinitialiser
+                            </button>
+                        </div>
+                        
+                        <div class="filter-options">
+                            <div class="option-group">
+                                <label class="option-label">Compétences</label>
+                                <div class="skills-tags">
+                                    <span class="skill-tag" data-skill="react">React</span>
+                                    <span class="skill-tag" data-skill="node">Node.js</span>
+                                    <span class="skill-tag" data-skill="python">Python</span>
+                                    <span class="skill-tag" data-skill="ux">UX/UI</span>
+                                    <span class="skill-tag" data-skill="data">Data Science</span>
+                                    <span class="skill-tag" data-skill="cloud">Cloud</span>
+                                </div>
+                            </div>
+                            
+                            <div class="option-group">
+                                <label class="option-label">Disponibilité</label>
+                                <select class="filter-select">
+                                    <option value="">Tous</option>
+                                    <option value="immediate">Immédiate</option>
+                                    <option value="15days">15 jours</option>
+                                    <option value="1month">1 mois</option>
+                                </select>
+                            </div>
+                            
+                            <div class="option-group">
+                                <label class="option-label">Salaire attendu</label>
+                                <div class="range-slider">
+                                    <input type="range" min="30000" max="120000" step="5000" value="50000" class="slider" id="salaryRange">
+                                    <div class="range-values">
+                                        <span>30K€</span>
+                                        <span id="salaryValue">50K€</span>
+                                        <span>120K€</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-primary" style="width: 100%; margin-top: 20px;">
+                        <i class="fas fa-search"></i> Rechercher des candidats
+                    </button>
+                </div>
+            </div>
+
+            <div class="candidates-grid" id="candidatesGrid">
+                <!-- Les candidats seront générés dynamiquement -->
+            </div>
+
+            <div class="pagination">
+                <button class="page-btn disabled">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="page-btn active">1</button>
+                <button class="page-btn">2</button>
+                <button class="page-btn">3</button>
+                <button class="page-btn">4</button>
+                <button class="page-btn">5</button>
+                <button class="page-btn">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (identique à la page d'accueil) -->
+    <footer class="footer">
+        <!-- Copier le footer de index.html ici -->
+    </footer>
+
+    <script src="./candidates/candidates.js"></script>
+</body>
+</html>

@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Dashboard - TalentFlow</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Toggle pour mobile -->
+    <button class="sidebar-toggle" id="sidebarToggle">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Dashboard Utilisateur -->
+    <div class="user-dashboard">
+        <!-- Sidebar -->
+        <aside class="user-sidebar" id="userSidebar">
+            <!-- En-tête -->
+            <div class="sidebar-header">
+                <a href="index.html" class="user-brand">
+                    <i class="fas fa-bolt"></i>
+                    Talent<span>Flow</span>
+                </a>
+            </div>
+
+            <!-- Carte de profil -->
+            <div class="user-profile-card">
+                <div class="profile-avatar">
+                    <div class="avatar-placeholder" id="userAvatar">SM</div>
+                    <div class="profile-status"></div>
+                </div>
+                <div class="profile-info">
+                    <h3 id="userName">Sarah Martin</h3>
+                    <div class="profile-title" id="userTitle">Développeuse Fullstack</div>
+                    <div class="profile-completion">
+                        <div class="completion-text">
+                            <span>Profil complété</span>
+                            <span id="profileCompletion">65%</span>
+                        </div>
+                        <div class="completion-bar">
+                            <div class="completion-fill" id="completionFill"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="user-nav">
+                <div class="nav-title">Navigation</div>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="user-dashboard.html" class="nav-link active">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="user-profile.html" class="nav-link">
+                            <i class="fas fa-user-circle"></i>
+                            <span>Mon Profil</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="user-applications.html" class="nav-link">
+                            <i class="fas fa-file-alt"></i>
+                            <span>Mes Candidatures</span>
+                            <span class="nav-badge">5</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="user-jobs.html" class="nav-link">
+                            <i class="fas fa-briefcase"></i>
+                            <span>Offres sauvegardées</span>
+                            <span class="nav-badge">12</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="user-messages.html" class="nav-link">
+                            <i class="fas fa-envelope"></i>
+                            <span>Messages</span>
+                            <span class="nav-badge">3</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="user-interviews.html" class="nav-link">
+                            <i class="fas fa-video"></i>
+                            <span>Entretiens</span>
+                            <span class="nav-badge">2</span>
+                        </a>
+                    </li>
+                </ul>
+
+                <div class="nav-title">Développement</div>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="user-skills.html" class="nav-link">
+                            <i class="fas fa-star"></i>
+                            <span>Compétences</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="user-learning.html" class="nav-link">
+                            <i class="fas fa-graduation-cap"></i>
+                            <span>Formations</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="user-analytics.html" class="nav-link">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Analytics</span>
+                        </a>
+                    </li>
+                </ul>
+
+                <div class="nav-title">Compte</div>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="user-settings.html" class="nav-link">
+                            <i class="fas fa-cog"></i>
+                            <span>Paramètres</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link">
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span>Déconnexion</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Contenu principal -->
+        <main class="user-content">
+            <!-- En-tête du contenu -->
+            <header class="content-header">
+                <div class="header-title">
+                    <h1>Bonjour, Sarah 👋</h1>
+                    <div class="header-subtitle">
+                        Voici votre activité récente et vos opportunités
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <div class="search-box">
+                        <i class="fas fa-search search-icon"></i>
+                        <input type="text" class="search-input" placeholder="Rechercher des offres...">
+                    </div>
+                    <button class="notification-btn" id="notificationBtn">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">5</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Statistiques -->
+            <div class="user-stats-grid">
+                <div class="user-stat-card">
+                    <div class="stat-header">
+                        <div class="stat-icon">
+                            <i class="fas fa-paper-plane"></i>
+                        </div>
+                        <div class="stat-trend trend-up">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>12%</span>
+                        </div>
+                    </div>
+                    <div class="stat-main">
+                        <div class="stat-value" id="applicationsCount">15</div>
+                        <div class="stat-label">Candidatures envoyées</div>
+                    </div>
+                    <div class="stat-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 60%; background: var(--user-primary);"></div>
+                        </div>
+                        <div class="progress-text">
+                            <span>Objectif du mois</span>
+                            <span>60%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="user-stat-card">
+                    <div class="stat-header">
+                        <div class="stat-icon">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <div class="stat-trend trend-up">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>24%</span>
+                        </div>
+                    </div>
+                    <div class="stat-main">
+                        <div class="stat-value" id="profileViews">128</div>
+                        <div class="stat-label">Vues de votre profil</div>
+                    </div>
+                    <div class="stat-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 85%; background: var(--user-secondary);"></div>
+                        </div>
+                        <div class="progress-text">
+                            <span>Augmentation cette semaine</span>
+                            <span>85%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="user-stat-card">
+                    <div class="stat-header">
+                        <div class="stat-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <div class="stat-trend trend-up">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>8%</span>
+                        </div>
+                    </div>
+                    <div class="stat-main">
+                        <div class="stat-value" id="interviewsCount">5</div>
+                        <div class="stat-label">Entretiens planifiés</div>
+                    </div>
+                    <div class="stat-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 50%; background: var(--user-accent);"></div>
+                        </div>
+                        <div class="progress-text">
+                            <span>Taux de conversion</span>
+                            <span>50%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="user-stat-card">
+                    <div class="stat-header">
+                        <div class="stat-icon">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                        <div class="stat-trend trend-down">
+                            <i class="fas fa-arrow-down"></i>
+                            <span>3%</span>
+                        </div>
+                    </div>
+                    <div class="stat-main">
+                        <div class="stat-value" id="matchesCount">42</div>
+                        <div class="stat-label">Offres correspondantes</div>
+                    </div>
+                    <div class="stat-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 75%; background: var(--user-success);"></div>
+                        </div>
+                        <div class="progress-text">
+                            <span>Correspondance avec votre profil</span>
+                            <span>75%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Applications récentes -->
+            <section class="applications-section">
+                <div class="section-header">
+                    <h2 class="section-title">Candidatures récentes</h2>
+                    <a href="user-applications.html" class="btn btn-primary btn-sm">
+                        <i class="fas fa-eye"></i> Voir toutes
+                    </a>
+                </div>
+                <div class="applications-list" id="applicationsList">
+                    <!-- Les candidatures seront chargées dynamiquement -->
+                </div>
+            </section>
+
+            <!-- Actions rapides -->
+            <div class="quick-actions">
+                <div class="quick-action-card">
+                    <div class="quick-action-icon">
+                        <i class="fas fa-edit"></i>
+                    </div>
+                    <h3 class="quick-action-title">Compléter mon profil</h3>
+                    <p class="quick-action-text">Ajoutez vos compétences, expériences et projets pour augmenter vos chances</p>
+                    <a href="user-profile.html" class="btn btn-primary">
+                        <i class="fas fa-plus"></i> Compléter
+                    </a>
+                </div>
+
+                <div class="quick-action-card">
+                    <div class="quick-action-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3 class="quick-action-title">Rechercher des offres</h3>
+                    <p class="quick-action-text">Découvrez des opportunités correspondant à votre profil</p>
+                    <a href="user-jobs.html" class="btn btn-secondary">
+                        <i class="fas fa-search"></i> Rechercher
+                    </a>
+                </div>
+
+                <div class="quick-action-card">
+                    <div class="quick-action-icon">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <h3 class="quick-action-title">Optimiser mon CV</h3>
+                    <p class="quick-action-text">Utilisez notre outil pour améliorer votre CV</p>
+                    <a href="user-cv.html" class="btn btn-primary">
+                        <i class="fas fa-magic"></i> Optimiser
+                    </a>
+                </div>
+            </div>
+
+            <!-- Recommandations d'emploi -->
+            <section class="recommendations-section">
+                <div class="section-header">
+                    <h2 class="section-title">Offres recommandées pour vous</h2>
+                    <a href="user-jobs.html" class="btn btn-secondary btn-sm">
+                        <i class="fas fa-redo"></i> Actualiser
+                    </a>
+                </div>
+                <div class="recommendations-grid" id="recommendationsGrid">
+                    <!-- Les recommandations seront chargées dynamiquement -->
+                </div>
+            </section>
+
+            <!-- Progression de carrière -->
+            <section class="career-section">
+                <div class="career-content">
+                    <h2 class="career-title">Votre progression de carrière</h2>
+                    <p class="career-text">
+                        Suivez votre évolution professionnelle et découvrez les opportunités 
+                        pour atteindre vos objectifs de carrière.
+                    </p>
+                    <a href="user-analytics.html" class="btn btn-outline" style="background: white; color: var(--user-primary);">
+                        <i class="fas fa-chart-line"></i> Voir les détails
+                    </a>
+                    <div class="career-stats">
+                        <div class="career-stat">
+                            <div class="career-stat-value" id="careerScore">78</div>
+                            <div class="career-stat-label">Score de profil</div>
+                        </div>
+                        <div class="career-stat">
+                            <div class="career-stat-value" id="skillMatch">92%</div>
+                            <div class="career-stat-label">Correspondance</div>
+                        </div>
+                        <div class="career-stat">
+                            <div class="career-stat-value" id="companiesViewed">15</div>
+                            <div class="career-stat-label">Entreprises intéressées</div>
+                        </div>
+                        <div class="career-stat">
+                            <div class="career-stat-value" id="daysActive">45</div>
+                            <div class="career-stat-label">Jours actifs</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Footer -->
+            <footer class="user-footer">
+                <p>&copy; 2023 TalentFlow. Tous droits réservés.</p>
+                <p style="margin-top: 10px; font-size: 12px; opacity: 0.7;">
+                    Votre progression est sauvegardée automatiquement
+                </p>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Panel de notifications -->
+    <div class="notification-panel" id="notificationPanel">
+        <div class="notification-header">
+            <h3>Notifications</h3>
+            <button class="close-notifications" id="closeNotifications">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="notification-list" id="notificationList">
+            <!-- Les notifications seront chargées dynamiquement -->
+        </div>
+    </div>
+
+    <script>
+        // Données de l'utilisateur
+        const userData = {
+            profile: {
+                name: "Sarah Martin",
+                title: "Développeuse Fullstack",
+                completion: 65,
+                avatar: "SM"
+            },
+            
+            stats: {
+                applications: 15,
+                profileViews: 128,
+                interviews: 5,
+                matches: 42
+            },
+            
+            applications: [
+                {
+                    id: 1,
+                    title: "Développeur Fullstack Senior",
+                    company: "Google",
+                    logo: "fab fa-google",
+                    date: "2023-10-15",
+                    status: "interview",
+                    salary: "80-100K€",
+                    location: "Paris / Remote"
+                },
+                {
+                    id: 2,
+                    title: "Data Scientist",
+                    company: "Microsoft",
+                    logo: "fab fa-microsoft",
+                    date: "2023-10-12",
+                    status: "review",
+                    salary: "70-90K€",
+                    location: "Lyon"
+                },
+                {
+                    id: 3,
+                    title: "Product Designer",
+                    company: "Apple",
+                    logo: "fab fa-apple",
+                    date: "2023-10-10",
+                    status: "accepted",
+                    salary: "75-95K€",
+                    location: "Remote"
+                },
+                {
+                    id: 4,
+                    title: "DevOps Engineer",
+                    company: "Amazon",
+                    logo: "fab fa-amazon",
+                    date: "2023-10-08",
+                    status: "rejected",
+                    salary: "85-110K€",
+                    location: "Paris"
+                }
+            ],
+            
+            recommendations: [
+                {
+                    id: 1,
+                    title: "Lead Frontend Developer",
+                    company: "Meta",
+                    logo: "fab fa-meta",
+                    match: 92,
+                    skills: ["React", "TypeScript", "Next.js", "GraphQL"],
+                    salary: "90-120K€",
+                    location: "Remote"
+                },
+                {
+                    id: 2,
+                    title: "Backend Engineer",
+                    company: "Spotify",
+                    logo: "fab fa-spotify",
+                    match: 85,
+                    skills: ["Node.js", "Python", "AWS", "Microservices"],
+                    salary: "85-110K€",
+                    location: "Stockholm / Remote"
+                },
+                {
+                    id: 3,
+                    title: "Fullstack Developer",
+                    company: "Netflix",
+                    logo: "fas fa-film",
+                    match: 78,
+                    skills: ["React", "Java", "Spring Boot", "Docker"],
+                    salary: "95-130K€",
+                    location: "Los Gatos / Remote"
+                }
+            ],
+            
+            notifications: [
+                {
+                    id: 1,
+                    title: "Nouveau message",
+                    message: "Google vous a envoyé un message concernant votre candidature",
+                    time: "Il y a 10 minutes",
+                    read: false
+                },
+                {
+                    id: 2,
+                    title: "Entretien confirmé",
+                    message: "Votre entretien avec Microsoft est confirmé pour demain 14h",
+                    time: "Il y a 2 heures",
+                    read: false
+                },
+                {
+                    id: 3,
+                    title: "Profil consulté",
+                    message: "Amazon a consulté votre profil",
+                    time: "Il y a 4 heures",
+                    read: true
+                },
+                {
+                    id: 4,
+                    title: "Nouvelle recommandation",
+                    message: "3 nouvelles offres correspondent à votre profil",
+                    time: "Il y a 1 jour",
+                    read: false
+                },
+                {
+                    id: 5,
+                    title: "Rappel de profil",
+                    message: "Complétez votre profil pour augmenter vos chances de 40%",
+                    time: "Il y a 2 jours",
+                    read: false
+                }
+            ],
+            
+            career: {
+                score: 78,
+                skillMatch: 92,
+                companiesViewed: 15,
+                daysActive: 45
+            }
+        };
+
+        // Initialisation
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeSidebar();
+            initializeProfile();
+            initializeStats();
+            initializeApplications();
+            initializeRecommendations();
+            initializeNotifications();
+            initializeCareerStats();
+            initializeAnimations();
+        });
+
+        // Gestion de la sidebar
+        function initializeSidebar() {
+            const sidebar = document.getElementById('userSidebar');
+            const toggleBtn = document.getElementById('sidebarToggle');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            toggleBtn.addEventListener('click', () => {
+                sidebar.classList.toggle('active');
+            });
+
+            // Fermer la sidebar en cliquant à l'extérieur (mobile)
+            document.addEventListener('click', (e) => {
+                if (window.innerWidth <= 992 && 
+                    !sidebar.contains(e.target) && 
+                    !toggleBtn.contains(e.target)) {
+                    sidebar.classList.remove('active');
+                }
+            });
+
+            // Gestion des liens actifs
+            navLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Fermer la sidebar sur mobile après sélection
+                    if (window.innerWidth <= 992) {
+                        sidebar.classList.remove('active');
+                    }
+                });
+            });
+        }
+
+        // Initialisation du profil
+        function initializeProfile() {
+            const profile = userData.profile;
+            
+            // Mettre à jour les informations du profil
+            document.getElementById('userName').textContent = profile.name;
+            document.getElementById('userTitle').textContent = profile.title;
+            document.getElementById('userAvatar').textContent = profile.avatar;
+            
+            // Barre de progression du profil
+            const completionFill = document.getElementById('completionFill');
+            const profileCompletion = document.getElementById('profileCompletion');
+            
+            completionFill.style.width = `${profile.completion}%`;
+            profileCompletion.textContent = `${profile.completion}%`;
+            
+            // Animation de la barre de progression
+            setTimeout(() => {
+                completionFill.style.transition = 'width 1.5s ease';
+            }, 500);
+        }
+
+        // Initialisation des statistiques
+        function initializeStats() {
+            const stats = userData.stats;
+            
+            // Animer les compteurs
+            animateCounter('applicationsCount', stats.applications, 1500);
+            animateCounter('profileViews', stats.profileViews, 1800);
+            animateCounter('interviewsCount', stats.interviews, 2100);
+            animateCounter('matchesCount', stats.matches, 2400);
+        }
+
+        // Animation des compteurs
+        function animateCounter(elementId, target, duration) {
+            const element = document.getElementById(elementId);
+            let current = 0;
+            const increment = target / (duration / 16);
+            
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = target.toLocaleString();
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current).toLocaleString();
+                }
+            }, 16);
+        }
+
+        // Initialisation des candidatures
+        function initializeApplications() {
+            const applicationsList = document.getElementById('applicationsList');
+            
+            userData.applications.forEach((app, index) => {
+                const applicationCard = document.createElement('div');
+                applicationCard.className = 'application-card';
+                applicationCard.style.animationDelay = `${index * 0.1}s`;
+                applicationCard.style.opacity = '0';
+                applicationCard.style.transform = 'translateY(20px)';
+                
+                // Formater la date
+                const appDate = new Date(app.date);
+                const formattedDate = appDate.toLocaleDateString('fr-FR', {
+                    day: 'numeric',
+                    month: 'short'
+                });
+                
+                // Texte du statut
+                const statusText = {
+                    'review': 'En revue',
+                    'interview': 'Entretien',
+                    'accepted': 'Acceptée',
+                    'rejected': 'Refusée'
+                };
+                
+                applicationCard.innerHTML = `
+                    <div class="application-logo">
+                        <i class="${app.logo}"></i>
+                    </div>
+                    <div class="application-info">
+                        <h4>${app.title}</h4>
+                        <div class="application-company">${app.company}</div>
+                        <div class="application-meta">
+                            <div class="meta-item">
+                                <i class="fas fa-calendar"></i>
+                                <span>${formattedDate}</span>
+                            </div>
+                            <div class="meta-item">
+                                <i class="fas fa-euro-sign"></i>
+                                <span>${app.salary}</span>
+                            </div>
+                            <div class="meta-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>${app.location}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="application-status status-${app.status}">
+                        ${statusText[app.status]}
+                    </div>
+                    <div class="application-actions">
+                        <button class="action-btn" title="Voir les détails">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                        <button class="action-btn" title="Suivre">
+                            <i class="fas fa-bell"></i>
+                        </button>
+                    </div>
+                `;
+                
+                applicationsList.appendChild(applicationCard);
+                
+                // Animation d'entrée
+                setTimeout(() => {
+                    applicationCard.style.opacity = '1';
+                    applicationCard.style.transform = 'translateY(0)';
+                    applicationCard.style.transition = 'all 0.3s ease';
+                }, 500 + (index * 100));
+                
+                // Actions des boutons
+                const buttons = applicationCard.querySelectorAll('.action-btn');
+                buttons[0].addEventListener('click', () => {
+                    alert(`Détails de la candidature: ${app.title} chez ${app.company}`);
+                });
+                
+                buttons[1].addEventListener('click', function() {
+                    const icon = this.querySelector('i');
+                    if (icon.classList.contains('fa-bell')) {
+                        icon.className = 'fas fa-bell-slash';
+                        this.title = 'Arrêter le suivi';
+                    } else {
+                        icon.className = 'fas fa-bell';
+                        this.title = 'Suivre';
+                    }
+                });
+            });
+        }
+
+        // Initialisation des recommandations
+        function initializeRecommendations() {
+            const recommendationsGrid = document.getElementById('recommendationsGrid');
+            
+            userData.recommendations.forEach((job, index) => {
+                const jobCard = document.createElement('div');
+                jobCard.className = 'recommendation-card';
+                jobCard.style.animationDelay = `${index * 0.2}s`;
+                jobCard.style.opacity = '0';
+                jobCard.style.transform = 'translateY(20px)';
+                
+                jobCard.innerHTML = `
+                    <div class="recommendation-header">
+                        <div class="application-logo">
+                            <i class="${job.logo}"></i>
+                        </div>
+                        <div>
+                            <h4 style="margin-bottom: 5px; font-size: 16px;">${job.title}</h4>
+                            <div class="application-company">${job.company}</div>
+                        </div>
+                        <div class="recommendation-match">${job.match}%</div>
+                    </div>
+                    
+                    <div class="recommendation-skills">
+                        ${job.skills.map(skill => `
+                            <span class="skill-tag">${skill}</span>
+                        `).join('')}
+                    </div>
+                    
+                    <div class="application-meta">
+                        <div class="meta-item">
+                            <i class="fas fa-euro-sign"></i>
+                            <span>${job.salary}</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>${job.location}</span>
+                        </div>
+                    </div>
+                    
+                    <div class="recommendation-footer">
+                        <button class="btn btn-primary btn-sm">
+                            <i class="fas fa-paper-plane"></i> Postuler
+                        </button>
+                        <button class="btn btn-secondary btn-sm">
+                            <i class="fas fa-bookmark"></i> Sauvegarder
+                        </button>
+                    </div>
+                `;
+                
+                recommendationsGrid.appendChild(jobCard);
+                
+                // Animation d'entrée
+                setTimeout(() => {
+                    jobCard.style.opacity = '1';
+                    jobCard.style.transform = 'translateY(0)';
+                    jobCard.style.transition = 'all 0.3s ease';
+                }, 800 + (index * 100));
+                
+                // Actions des boutons
+                const buttons = jobCard.querySelectorAll('.btn');
+                buttons[0].addEventListener('click', () => {
+                    alert(`Postulation à: ${job.title} chez ${job.company}`);
+                });
+                
+                buttons[1].addEventListener('click', function() {
+                    const icon = this.querySelector('i');
+                    if (icon.classList.contains('fa-bookmark')) {
+                        icon.className = 'fas fa-check';
+                        this.innerHTML = '<i class="fas fa-check"></i> Sauvegardé';
+                        this.style.background = 'var(--user-success)';
+                        this.style.color = 'white';
+                    }
+                });
+            });
+        }
+
+        // Initialisation des notifications
+        function initializeNotifications() {
+            const notificationBtn = document.getElementById('notificationBtn');
+            const notificationPanel = document.getElementById('notificationPanel');
+            const closeBtn = document.getElementById('closeNotifications');
+            const notificationList = document.getElementById('notificationList');
+            const notificationBadge = document.querySelector('.notification-badge');
+
+            // Charger les notifications
+            function loadNotifications() {
+                const unreadCount = userData.notifications.filter(n => !n.read).length;
+                notificationBadge.textContent = unreadCount;
+                
+                notificationList.innerHTML = '';
+                userData.notifications.forEach(notification => {
+                    const notificationItem = document.createElement('div');
+                    notificationItem.className = `notification-item ${notification.read ? '' : 'unread'}`;
+                    notificationItem.innerHTML = `
+                        <div class="notification-title">${notification.title}</div>
+                        <div class="notification-message">${notification.message}</div>
+                        <div class="notification-time">${notification.time}</div>
+                    `;
+                    
+                    notificationItem.addEventListener('click', () => {
+                        if (!notification.read) {
+                            notification.read = true;
+                            notificationItem.classList.remove('unread');
+                            updateNotificationBadge();
+                        }
+                        alert(`${notification.title}\n\n${notification.message}`);
+                    });
+                    
+                    notificationList.appendChild(notificationItem);
+                });
+            }
+
+            // Mettre à jour le badge
+            function updateNotificationBadge() {
+                const unreadCount = userData.notifications.filter(n => !n.read).length;
+                notificationBadge.textContent = unreadCount;
+                if (unreadCount === 0) {
+                    notificationBadge.style.display = 'none';
+                } else {
+                    notificationBadge.style.display = 'flex';
+                }
+            }
+
+            // Toggle du panel de notifications
+            notificationBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                notificationPanel.classList.toggle('active');
+            });
+
+            // Fermer le panel
+            closeBtn.addEventListener('click', () => {
+                notificationPanel.classList.remove('active');
+            });
+
+            // Fermer en cliquant à l'extérieur
+            document.addEventListener('click', (e) => {
+                if (!notificationPanel.contains(e.target) && !notificationBtn.contains(e.target)) {
+                    notificationPanel.classList.remove('active');
+                }
+            });
+
+            // Initialiser
+            loadNotifications();
+
+            // Simuler de nouvelles notifications
+            setInterval(() => {
+                if (Math.random() > 0.8) {
+                    const messages = [
+                        "Nouvelle offre correspond à votre profil",
+                        "Votre profil a été consulté",
+                        "Rappel: Entretien demain",
+                        "Mise à jour de votre candidature"
+                    ];
+                    
+                    const newNotification = {
+                        id: Date.now(),
+                        title: 'Nouvelle notification',
+                        message: messages[Math.floor(Math.random() * messages.length)],
+                        time: 'À l\'instant',
+                        read: false
+                    };
+                    
+                    userData.notifications.unshift(newNotification);
+                    loadNotifications();
+                    
+                    // Animation
+                    notificationBtn.style.animation = 'none';
+                    setTimeout(() => {
+                        notificationBtn.style.animation = 'pulse 0.5s';
+                    }, 10);
+                }
+            }, 45000);
+        }
+
+        // Initialisation des statistiques de carrière
+        function initializeCareerStats() {
+            const career = userData.career;
+            
+            animateCounter('careerScore', career.score, 2000);
+            document.getElementById('skillMatch').textContent = `${career.skillMatch}%`;
+            document.getElementById('companiesViewed').textContent = career.companiesViewed;
+            document.getElementById('daysActive').textContent = career.daysActive;
+        }
+
+        // Initialisation des animations
+        function initializeAnimations() {
+            // Animation des cartes au scroll
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            // Observer toutes les cartes
+            document.querySelectorAll('.user-stat-card, .application-card, .recommendation-card, .quick-action-card').forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'all 0.6s ease';
+                observer.observe(card);
+            });
+        }
+
+        // Recherche
+        const searchInput = document.querySelector('.search-input');
+        searchInput.addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase();
+            
+            // Filtrer les recommandations
+            const recommendations = document.querySelectorAll('.recommendation-card');
+            recommendations.forEach(card => {
+                const text = card.textContent.toLowerCase();
+                card.style.display = text.includes(searchTerm) ? '' : 'none';
+            });
+            
+            // Filtrer les candidatures
+            const applications = document.querySelectorAll('.application-card');
+            applications.forEach(card => {
+                const text = card.textContent.toLowerCase();
+                card.style.display = text.includes(searchTerm) ? '' : 'none';
+            });
+        });
+
+        // Redimensionnement de la fenêtre
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 992) {
+                document.getElementById('userSidebar').classList.remove('active');
+            }
+        });
+
+        // Mettre à jour l'heure en temps réel
+        function updateTime() {
+            const now = new Date();
+            const timeElement = document.querySelector('.header-subtitle');
+            const hours = now.getHours();
+            
+            let greeting;
+            if (hours < 12) greeting = "Bonjour";
+            else if (hours < 18) greeting = "Bon après-midi";
+            else greeting = "Bonsoir";
+            
+            timeElement.innerHTML = `${greeting}, Sarah 👋<br>Voici votre activité récente et vos opportunités`;
+        }
+
+        updateTime();
+        setInterval(updateTime, 60000); // Mettre à jour toutes les minutes
+    </script>
+</body>
+</html>
